@@ -1,0 +1,15 @@
+INSERT INTO productos (nombre, descripcion, precio, stock, imagen) VALUES
+('Galon de gas de 5kg', 'Cilindro de gas licuado de petróleo 5 kg. Para uso residencial (cocina, calefacción pequeña).', 6000.00, 80, '/img/galon_5kg.jpg'),
+('Galon de gas de 11kg', 'Cilindro estándar doméstico. El más utilizado en hogares chilenos. Compatible con reguladores estándar.', 11000.00, 200, '/img/galon_11kg.jpg'),
+('Galon de gas de 15kg', 'Cilindro de mayor capacidad para hogares de alto consumo o locales pequeños.', 14500.00, 90, '/img/galon_15kg.jpg'),
+('Galon de gas de 45kg', 'Cilindro industrial. Uso comercial: restaurantes, talleres, calefacción de locales.', 40000.00, 30, '/img/galon_de_45kg.jpg'),
+('Regulador doméstico estándar', 'Regulador de 1 etapa para cilindros 5, 11 y 15 kg. Presión de salida 28 mbar.', 8200.00, 45, '/img/Regulador_domestico.jpg'),
+('Regulador de alta presión', 'Regulador para cocinas industriales o equipos de mayor consumo. Presión regulable.', 17000.00, 12, '/img/Regulador_alta_presion.jpg'),
+('Regulador dual', 'Permite conectar dos artefactos simultáneamente al mismo cilindro.', 13500.00, 18, '/img/Regulador_dual.jpg'),
+('Manguera gas 1.5 m', 'Manguera flexible homologada. Diámetro interior 9mm. Compatible con reguladores estándar.', 3500.00, 80, '/img/Mangera_1_5.jpg'),
+('Manguera gas 3 m', 'Manguera larga para instalaciones donde el artefacto está alejado del cilindro.', 6200.00, 50, '/img/Mangera_3m.jpg'),
+('Abrazadera metálica', 'Abrazadera de acero para asegurar la conexión manguera-regulador y manguera-artefacto.', 800.00, 200, '/img/Abrazaderas.jpg'),
+('Kit conexión completo (regulador + manguera 1.5m + abrazaderas)', 'Todo lo necesario para instalar un cilindro nuevo.', 11500.00, 25, '/img/Kit.jpg'),
+('Carro porta cilindro 11/15 kg', 'Carro metálico con ruedas para transportar cilindros dentro del hogar con seguridad.', 11000.00, 20, '/img/Carro_que_carrea.jpg'),
+('Tapa protectora para válvula', 'Tapa de plástico ABS para proteger la válvula del cilindro durante el transporte.', 1200.00, 60, '/img/tapa_proctetora.jpg'),
+('Detector de gas a batería', 'Sensor electroquímico. Alarma sonora y visual ante fuga de gas GLP o metano.', 17000.00, 8, '/img/Dectetor_de_gas.jpg');

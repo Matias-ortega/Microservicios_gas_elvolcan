@@ -1,0 +1,88 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-gasvolcan
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 1. Microservicio Registro (Puerto 8082 - Authorization Server)
+  registro:
+    build: "./Registro_2/Registro"
+    container_name: ms-registro
+    ports:
+      - "8082:8082"
+    environment:
+      SERVER_PORT: 8082
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/registro?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # 2. Microservicio Productos (Puerto 8083 - Resource Server)
+  productos:
+    build: "./productos/productos"
+    container_name: ms-productos
+    ports:
+      - "8083:8083"
+    environment:
+      SERVER_PORT: 8083
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/productos?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://registro:8082/oauth2/jwks
+    depends_on:
+      mysql:
+        condition: service_healthy
+      registro:
+        condition: service_started
+
+  # 3. Microservicio Carrito (Puerto 8084 - Resource Server)
+  carrito:
+    build: "./carrito/carrito"
+    container_name: ms-carrito
+    ports:
+      - "8084:8084"
+    environment:
+      SERVER_PORT: 8084
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/carrito?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      PRODUCTOS_URL: http://productos:8083
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://registro:8082/oauth2/jwks
+    depends_on:
+      mysql:
+        condition: service_healthy
+      registro:
+        condition: service_started
+        
+  pedidos:
+    build: ./pedido/pedido
+    container_name: ms-pedidos
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/gasvolcan_pedidos?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      JWT_SECRET: K7gNU3sdo+OL0wNhqoVWhr3g6s1xYv72ol/pe/Unols=
+      CARRITO_URL: http://carrito:8084
+    depends_on:
+      - mysql
+      - carrito
+
+volumes:
+  mysql_data:
