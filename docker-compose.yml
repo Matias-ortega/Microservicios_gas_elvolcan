@@ -14,7 +14,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # 1. Microservicio Registro (Puerto 8082 - Authorization Server)
+
   registro:
     build: "./Registro_2/Registro"
     container_name: ms-registro
@@ -30,7 +30,7 @@ services:
       mysql:
         condition: service_healthy
 
-  # 2. Microservicio Productos (Puerto 8083 - Resource Server)
+
   productos:
     build: "./productos/productos"
     container_name: ms-productos
@@ -49,7 +49,7 @@ services:
       registro:
         condition: service_started
 
-  # 3. Microservicio Carrito (Puerto 8084 - Resource Server)
+
   carrito:
     build: "./carrito/carrito"
     container_name: ms-carrito
@@ -83,6 +83,23 @@ services:
     depends_on:
       - mysql
       - carrito
+  mensajes:
+    build: "./mensajes/mensajes"
+    container_name: ms-mensajes
+    ports:
+      - "8086:8086"
+    environment:
+      SERVER_PORT: 8086
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/mensajes?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      JWT_SECRET: K7gNU3sdo+OL0wNhqoVWhr3g6s1xYv72ol/pe/Unols=
+      CORS_ORIGENES: http://localhost:5173
+    depends_on:
+      mysql:
+        condition: service_healthy
+      registro:
+        condition: service_started
 
 volumes:
   mysql_data:
